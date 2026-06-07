@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interfaz web de escritorio premium para interactuar con modelos de lenguaje ultra-rápidos de Groq de código abierto como Llama 3.3, Llama 4 y Qwen 3.">
+    <title>Groq Express - Interfaz de Escritorio</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Marked library for Markdown parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- CSS Estilos -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-container" class="app-layout">
+        <!-- Sidebar - Model Selection & Config -->
+        <aside id="sidebar-panel" class="glass-panel sidebar">
+            <div class="sidebar-header">
+                <div class="logo-area">
+                    <span class="logo-icon">⚡</span>
+                    <h1 id="app-main-title">GroqExpress</h1>
+                </div>
+                <p class="tagline">Inferencia en estado puro</p>
+            </div>
+            
+            <div class="sidebar-content">
+                <section class="control-group">
+                    <h2 class="section-title">Modelo de Lenguaje</h2>
+                    <div class="select-container">
+                        <select id="model-selector" aria-label="Seleccionar modelo de Groq">
+                            <!-- Opciones cargadas dinámicamente desde la API -->
+                        </select>
+                        <span class="select-arrow">▼</span>
+                    </div>
+                    <div id="model-description-box" class="model-info-card">
+                        <p id="model-description-text">Cargando detalles del modelo...</p>
+                    </div>
+                </section>
+                
+                <section class="control-group connection-status-group">
+                    <h2 class="section-title">Estado del Servicio</h2>
+                    <div class="status-indicator-card">
+                        <div class="status-indicator">
+                            <span id="status-dot" class="dot dot-loading"></span>
+                            <span id="status-text">Verificando conexión...</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <div class="sidebar-footer">
+                <p>Desarrollado localmente en WSL</p>
+                <div class="api-badge">Groq LPU Engine</div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main id="chat-container" class="main-chat">
+            <!-- Chat Header -->
+            <header id="chat-header" class="glass-panel chat-header">
+                <div class="current-model-display">
+                    <span class="model-label">Modelo Activo:</span>
+                    <span id="header-model-name" class="model-name-badge">Llama 3.1 8B</span>
+                </div>
+                <div class="header-actions">
+                    <button id="clear-chat-btn" class="icon-btn" title="Limpiar chat" aria-label="Limpiar chat">
+                        <span class="btn-icon">🗑️</span> Limpiar Conversación
+                    </button>
+                </div>
+            </header>
+
+            <!-- Message History -->
+            <section id="chat-history-viewport" class="chat-history">
+                <div id="welcome-message-area" class="welcome-screen">
+                    <div class="welcome-avatar">⚡</div>
+                    <h2>¿Qué quieres consultar hoy?</h2>
+                    <p>Escribe tu pregunta a continuación. Las respuestas son procesadas de forma ultra-rápida usando la arquitectura de hardware de Groq.</p>
+                    <div class="quick-prompts-grid">
+                        <button class="quick-prompt-card" onclick="useQuickPrompt('Explícame en un párrafo qué son los LLMs.')">
+                            <span>💡 Introducción</span>
+                            <p>¿Qué son los LLMs?</p>
+                        </button>
+                        <button class="quick-prompt-card" onclick="useQuickPrompt('Escribe una función de ordenación rápida (QuickSort) en Python.')">
+                            <span>💻 Programación</span>
+                            <p>QuickSort en Python</p>
+                        </button>
+                        <button class="quick-prompt-card" onclick="useQuickPrompt('¿Cuáles son las principales diferencias entre Llama 3 y Mistral?')">
+                            <span>🔍 Comparar</span>
+                            <p>Llama 3 vs Mistral</p>
+                        </button>
+                    </div>
+                </div>
+                <div id="messages-list-wrapper"></div>
+                <!-- Dynamic typing indicator -->
+                <div id="typing-indicator-wrapper" class="message-wrapper assistant-msg-wrapper hidden">
+                    <div class="msg-avatar assistant-avatar">⚡</div>
+                    <div class="msg-content-bubble typing-bubble">
+                        <div class="dot-typing"><span></span><span></span><span></span></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chat Input Bar -->
+            <footer id="chat-input-panel" class="chat-input-area">
+                <form id="chat-form" class="input-form">
+                    <div class="input-container glass-panel">
+                        <textarea id="prompt-input-field" placeholder="Pregunta algo a Groq..." rows="1" required aria-label="Texto de la pregunta"></textarea>
+                        <button type="submit" id="send-prompt-btn" class="send-btn" aria-label="Enviar pregunta">
+                            <span class="send-icon">🚀</span>
+                        </button>
+                    </div>
+                </form>
+                <div class="chat-metrics-bar">
+                    <span id="metric-response-time" class="metric-item hidden">Tiempo de respuesta: <strong>0.00s</strong></span>
+                    <span id="metric-tps" class="metric-item hidden">Velocidad: <strong>0.00 t/s</strong></span>
+                </div>
+            </footer>
+        </main>
+    </div>
+    <!-- Javascript de Lógica -->
+    <script src="script.js"></script>
+</body>
+</html>

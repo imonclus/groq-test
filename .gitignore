@@ -1,0 +1,33 @@
+# .gitignore
+
+# Variables de entorno y credenciales sensibles
+.env
+
+# Scripts locales de Windows
+*.bat
+
+# Entornos virtuales de Python
+venv/
+ENV/
+env/
+.venv/
+
+# Archivos de caché y temporales de Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+
+# Carpetas de dependencias de frontend (si se usan en el futuro)
+node_modules/
+
+# Archivos de configuración de editores/IDE locales
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
